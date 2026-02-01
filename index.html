@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOMIE Full Page</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #1b1b1b;
+      overflow-x: hidden;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      background: #fffddd;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    .top-bar .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: black;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-bar .brand i {
+      margin-left: 0;
+      font-size: 26px;
+    }
+
+    .top-bar .cart {
+      font-size: 28px;
+      color: brown;
+      cursor: pointer;
+    }
+
+    /* ===== HIGHLIGHTS SCROLL ===== */
+    #homie-highlights {
+      width: 100%;
+      overflow: hidden;
+      padding: 60px 0 10px 0;
+      position: relative;
+      top: 210px;
+    }
+
+    .track {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .card-highlights {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 11px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, .6);
+      backdrop-filter: blur(6px);
+      font-size: 12.8px;
+      font-weight: 600;
+      letter-spacing: .1px;
+      color: #2b3a32;
+      border: 1px solid rgba(0, 0, 0, .035);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .03);
+    }
+
+    .card-highlights i {
+      font-size: 13px;
+      color: #5f7f6b;
+    }
+
+    /* ===== PREMIUM IMAGE BOX ===== */
+    .premium-image-box {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 30vw, 320px);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      margin-top: -56px;
+    }
+
+    .premium-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 1s ease-in-out;
+      opacity: 0;
+    }
+
+    .premium-image-box img.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .premium-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1));
+      z-index: 2;
+    }
+
+    .premium-text {
+      position: absolute;
+      top: 50%;
+      left: 4%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 60%;
+      z-index: 3;
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .premium-tag {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .premium-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: 900;
+      margin: 4px 0;
+      line-height: 1.2;
+    }
+
+    .premium-sub {
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .premium-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ===== SECTIONS ===== */
+    .new-section {
+      margin-top: 70px;
+      color: #0d0d0d;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding-left: 16px;
+      letter-spacing: 1.2px;
+      text-shadow: 0px 3px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .new-section-2 {
+      margin-top: -60px;
+      color: #0d0d0d;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding-left: 16px;
+      letter-spacing: 1.2px;
+      text-shadow: 0px 3px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-box {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a4a4a;
+      margin: 2px 0 12px 18px;
+      opacity: 0.9;
+      line-height: 1.6;
+      max-width: 1000px;
+    }
+
+    /* ===== PRODUCT GRID ===== */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto 80px auto;
+      padding: 0 10px;
+    }
+
+    .card {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .image-wrapper {
+      width: 150px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .hot-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background-color: #ff3b3b;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .title {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0a0a0a;
+      letter-spacing: 0.8px;
+      line-height: 1.5;
+      text-transform: capitalize;
+    }
+
+    .price-section {
+      margin-top: 6px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .weight {
+      font-weight: 700;
+      color: #1f4d2b;
+    }
+
+    .original-price-one {
+      color: #888;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .original-price {
+      color: #0a0a0a;
+      font-weight: 700;
+    }
+
+    .discount {
+      color: #0f5132;
+      font-weight: 700;
+      background: linear-gradient(90deg, #d4f7d4, #b2f0b2);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fffddd;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-item i {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      transform: scale(1.1);
+      color: black;
+    }
+
+    /* ================================
+   HOMIE – QUIET PREMIUM SECTION
+================================ */
+    .homie-quiet-premium {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .homie-quiet {
+      padding: 36px 0;
+      border-top: 1px solid #eee;
+    }
+
+    /* independent vertical control */
+    .product-one {
+      margin-top: -60px;
+    }
+
+    .product-two {
+      margin-top: 0px;
+    }
+
+    /* TEXT */
+    .homie-text small {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: #777;
+    }
+
+    .homie-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 12px 0 14px;
+      position: relative;
+    }
+
+    .homie-text h1::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 1.5px;
+      background: #c9a24d;
+    }
+
+    .homie-text p {
+      font-size: 14px;
+      color: #555;
+      max-width: 360px;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    /* IMAGE ROW */
+    .image-row {
+      width: 100%;
+      display: flex;
+      margin-top: 30px;
+      padding: 0 6px;
+    }
+
+    .image-left {
+      justify-content: flex-start;
+    }
+
+    .image-right {
+      justify-content: flex-end;
+    }
+
+    /* IMAGE */
+    .homie-image {
+      width: clamp(150px, 20vw, 260px);
+      height: clamp(210px, 30vw, 360px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .homie-image {
+        animation: float 8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .homie-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    .homie-image::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 1px solid #eee;
+      z-index: 0;
+    }
+
+    /* MOBILE */
+    @media(max-width:768px) {
+      .homie-text h1 {
+        font-size: 24px;
+      }
+
+      .product-one {
+        margin-top: -60px;
+      }
+
+      .product-two {
+        margin-top: 0px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="brand">MY CART</div>
+    <div class="cart"><i class="fas fa-basket-shopping"></i></div>
+  </div>
+
+  <!-- HIGHLIGHTS SCROLL -->
+  <section id="homie-highlights">
+    <div class="track" id="track">
+      <div class="card-highlights"><i class="fa-solid fa-leaf"></i>100% Organic & Fresh</div>
+      <div class="card-highlights"><i class="fa-solid fa-truck-fast"></i>Same-Day Delivery</div>
+      <div class="card-highlights"><i class="fa-solid fa-hand-holding-heart"></i>Trusted by Families</div>
+      <div class="card-highlights"><i class="fa-solid fa-seedling"></i>Local Farm Sourced</div>
+      <div class="card-highlights"><i class="fa-solid fa-shield-heart"></i>HOMIE Quality</div>
+    </div>
+  </section>
+
+  <!-- PREMIUM IMAGE BOX -->
+  <div class="premium-image-box">
+    <img id="img1" class="active" alt="">
+    <img id="img2" alt="">
+    <div class="premium-overlay"></div>
+    <div class="premium-text" id="premium-text">
+      <div class="premium-tag" id="premium-tag"></div>
+      <div class="premium-title" id="premium-title"></div>
+      <div class="premium-sub" id="premium-sub"></div>
+      <div class="premium-badge" id="premium-badge"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT SECTIONS -->
+  <div class="new-section">•Fresh Fishes</div>
+  <div class="info-box">Direct local farms to your door step</div>
+
+  <div class="container">
+    <div class="card">
+      <div class="image-wrapper">
+        <img src="https://i.postimg.cc/ZKBNjpLg/Screenshot-2025-08-17-13-44-03-10.jpg" alt="Fishes" />
+        <div class="hot-badge">Best sellers</div>
+      </div>
+      <div class="title">Fishes</div>
+      <div class="price-section">
+        <span class="weight">1kg</span>
+        <span class="original-price-one">₹182</span>
+        <span class="original-price">₹169</span>
+        <span class="discount">8% off</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="image-wrapper">
+        <img src="https://i.postimg.cc/nr6CNS1W/Screenshot-2025-08-17-13-43-20-77.jpg" alt="Prawns" />
+      </div>
+      <div class="title">Prawns</div>
+      <div class="price-section">
+        <span class="weight">500g</span>
+        <span class="original-price-one">₹125</span>
+        <span class="original-price">₹100</span>
+        <span class="discount">6% off</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="new-section-2">•Prawns & Crabs</div>
+  <div class="info-box">Fresh organic tasty Sea foods</div>
+
+  <div class="container">
+    <div class="card">
+      <div class="image-wrapper">
+        <img src="https://i.postimg.cc/4d0dh2j3/Screenshot-2025-08-17-13-43-36-29.jpg" alt="Crabs" />
+      </div>
+      <div class="title">Crabs</div>
+      <div class="price-section">
+        <span class="weight">1kg</span>
+        <span class="original-price-one">₹125</span>
+        <span class="original-price">₹120</span>
+        <span class="discount">7% off</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="image-wrapper">
+        <img src="https://i.postimg.cc/XYxyYLNr/Screenshot-2025-08-17-13-48-42-76.jpg" alt="Small Fishes" />
+      </div>
+      <div class="title">Small Fishes</div>
+      <div class="price-section">
+        <span class="weight">500g</span>
+        <span class="original-price-one">₹224</span>
+        <span class="original-price">₹166</span>
+        <span class="discount">6% off</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOMIE QUIET PREMIUM SECTION -->
+  <div class="homie-wrap homie-quiet-premium">
+
+    <!-- FIRST PRODUCT -->
+    <section class="homie-quiet product-one">
+      <div class="homie-text">
+        <small>HOMIE</small>
+        <h1>Fresh food,<br>without shortcuts.</h1>
+        <p>Sourced daily from people we trust. Prepared carefully.</p>
+      </div>
+
+      <div class="image-row image-left">
+        <div class="homie-image">
+          <img src="https://i.postimg.cc/ZKBNjpLg/Screenshot-2025-08-17-13-44-03-10.jpg" alt="Fresh organic food" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECOND PRODUCT -->
+    <section class="homie-quiet product-two">
+      <div class="homie-text">
+        <small>HOMIE</small>
+        <h1>Organic living,<br>done properly.</h1>
+        <p>No mass production. No compromises.</p>
+      </div>
+
+      <div class="image-row image-right">
+        <div class="homie-image">
+          <img src="https://i.postimg.cc/ZKBNjpLg/Screenshot-2025-08-17-13-44-03-10.jpg" alt="Organic lifestyle" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item active"><i class="fas fa-home"></i><span>Home</span></div>
+    <div class="nav-item"><i class="fas fa-info-circle"></i><span>About Us</span></div>
+    <div class="nav-item"><i class="fas fa-user"></i><span>Account</span></div>
+    <div class="nav-item"><i class="fas fa-search"></i><span>Search</span></div>
+    <div class="nav-item"><i class="fas fa-shopping-cart"></i><span>Cart</span></div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // ===== HIGHLIGHTS SCROLL =====
+    const track = document.getElementById("track");
+    track.appendChild(track.cloneNode(true));
+    const loopWidth = track.scrollWidth / 2;
+    let x = 0;
+    const STEP = 1;
+    let paused = false;
+    track.addEventListener("mouseenter", () => paused = true);
+    track.addEventListener("mouseleave", () => paused = false);
+
+    function tick() {
+      if (!paused) {
+        x -= STEP;
+        if (x <= -loopWidth) x = 0;
+        track.style.transform = `translate3d(${x}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    // ===== PREMIUM SLIDER =====
+    const slides = [{
+        img: "https://i.postimg.cc/XYkTfdv4/Screenshot-2026-01-29-20-34-44-11.jpg",
+        tag: "HOMIE • ORGANIC",
+        title: "Farm Fresh. Pure Taste.",
+        sub: "Direct from village farms to your home",
+        badge: "Limited Fresh Stock"
+      },
+      {
+        img: "https://i.postimg.cc/3NjZsj6b/Screenshot-2026-01-29-20-36-22-64.jpg",
+        tag: "COUNTRY EGGS",
+        title: "Pure & Healthy",
+        sub: "Naturally raised free-range hens",
+        badge: "Freshly Collected"
+      },
+      {
+        img: "https://i.postimg.cc/Kc7rvNpG/Screenshot-2026-01-29-20-35-20-82.jpg",
+        tag: "PREMIUM MEAT",
+        title: "Tender & Juicy",
+        sub: "Farm-raised chicken for your table",
+        badge: "Limited Stock"
+      },
+      {
+        img: "https://i.postimg.cc/pXqSyxG1/Screenshot-2026-01-29-20-47-08-00.jpg",
+        tag: "ORGANIC DELIGHTS",
+        title: "Fresh Daily",
+        sub: "Healthy choices for your family",
+        badge: "Buy Now"
+      }
+    ];
+    let currentSlide = 0;
+    const img1 = document.getElementById("img1");
+    const img2 = document.getElementById("img2");
+    const tagEl = document.getElementById("premium-tag");
+    const titleEl = document.getElementById("premium-title");
+    const subEl = document.getElementById("premium-sub");
+    const badgeEl = document.getElementById("premium-badge");
+    const textEl = document.getElementById("premium-text");
+    let showingFirst = true;
+
+    function showSlide(index) {
+      const slide = slides[index];
+      const fadeInImg = showingFirst ? img2 : img1;
+      const fadeOutImg = showingFirst ? img1 : img2;
+      textEl.style.opacity = 0;
+      fadeInImg.src = slide.img;
+      fadeInImg.alt = slide.title;
+      fadeInImg.classList.add("active");
+      fadeOutImg.classList.remove("active");
+      tagEl.textContent = slide.tag;
+      titleEl.textContent = slide.title;
+      subEl.textContent = slide.sub;
+      badgeEl.textContent = slide.badge;
+      setTimeout(() => {
+        textEl.style.opacity = 1;
+      }, 50);
+      showingFirst = !showingFirst;
+    }
+    img1.src = slides[0].img;
+    img1.alt = slides[0].title;
+    tagEl.textContent = slides[0].tag;
+    titleEl.textContent = slides[0].title;
+    subEl.textContent = slides[0].sub;
+    badgeEl.textContent = slides[0].badge;
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 8000);
+  </script>
+
+</body>
+
+</html>
